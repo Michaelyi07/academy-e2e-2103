@@ -1,0 +1,406 @@
+﻿2026-12-02T02:15:01.7276445Z Current runner version: '2.338.2'
+2026-12-02T02:15:01.7293655Z ##[group]Runner Image Provisioner
+2026-12-02T02:15:01.7294703Z Hosted Compute Agent
+2026-12-02T02:15:01.7295127Z Version: 20261111.635
+2026-12-02T02:15:01.7295558Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T02:15:01.7296294Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T02:15:01.7296784Z Worker ID: {95bb2e22-b66a-4594-ab3f-e05690e36ec3}
+2026-12-02T02:15:01.7297310Z Region: us-west-2
+2026-12-02T02:15:01.7297706Z Cloud: AWS
+2026-12-02T02:15:01.7298082Z ##[endgroup]
+2026-12-02T02:15:01.7299250Z ##[group]Operating System
+2026-12-02T02:15:01.7299737Z Ubuntu
+2026-12-02T02:15:01.7300143Z 26.04.1
+2026-12-02T02:15:01.7300523Z LTS
+2026-12-02T02:15:01.7300895Z ##[endgroup]
+2026-12-02T02:15:01.7301303Z ##[group]Runner Image
+2026-12-02T02:15:01.7301737Z Image: ubuntu-26.04
+2026-12-02T02:15:01.7302148Z Version: 20261122.9.1
+2026-12-02T02:15:01.7303101Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T02:15:01.7304428Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T02:15:01.7305111Z ##[endgroup]
+2026-12-02T02:15:01.7306007Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T02:15:01.7307675Z Contents: read
+2026-12-02T02:15:01.7308073Z Metadata: read
+2026-12-02T02:15:01.7308509Z Packages: read
+2026-12-02T02:15:01.7308920Z ##[endgroup]
+2026-12-02T02:15:01.7310418Z Secret source: Actions
+2026-12-02T02:15:01.7311042Z Cache mode: write
+2026-12-02T02:15:01.7311599Z Prepare workflow directory
+2026-12-02T02:15:01.7602218Z Prepare all required actions
+2026-12-02T02:15:01.7639056Z Getting action download info
+2026-12-02T02:15:02.2328585Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T02:15:03.6592335Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-02T02:15:04.3199283Z Complete job name: integration
+2026-12-02T02:15:04.3600296Z ##[group]Checking docker version
+2026-12-02T02:15:04.3609840Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-02T02:15:06.2911905Z '1.54'
+2026-12-02T02:15:06.2919313Z Docker daemon API version: '1.54'
+2026-12-02T02:15:06.2919786Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-02T02:15:06.3053090Z '1.54'
+2026-12-02T02:15:06.3061937Z Docker client API version: '1.54'
+2026-12-02T02:15:06.3066498Z ##[endgroup]
+2026-12-02T02:15:06.3068138Z ##[group]Clean up resources from previous jobs
+2026-12-02T02:15:06.3071646Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=a0712e"
+2026-12-02T02:15:06.3182786Z ##[command]/usr/bin/docker network prune --force --filter "label=a0712e"
+2026-12-02T02:15:06.3296651Z ##[endgroup]
+2026-12-02T02:15:06.3297104Z ##[group]Create local container network
+2026-12-02T02:15:06.3304296Z ##[command]/usr/bin/docker network create --label a0712e github_network_22e9367e8fe541e4af97093596ba98ff
+2026-12-02T02:15:06.3599578Z fe8ec8f3ebe0ea670649f18ab955af5930121a7cef625526b68df01eac988595
+2026-12-02T02:15:06.3611800Z ##[endgroup]
+2026-12-02T02:15:06.3632191Z ##[group]Starting postgres service container
+2026-12-02T02:15:06.3648913Z ##[command]/usr/bin/docker pull postgres:16
+2026-12-02T02:15:07.1917167Z 16: Pulling from library/postgres
+2026-12-02T02:15:07.4161717Z 1be8baae3c53: Pulling fs layer
+2026-12-02T02:15:07.4162248Z cc2ed79b34db: Pulling fs layer
+2026-12-02T02:15:07.4162504Z 34ff39ac908b: Pulling fs layer
+2026-12-02T02:15:07.4162760Z 9be9d0609035: Pulling fs layer
+2026-12-02T02:15:07.4163005Z 72bd85048465: Pulling fs layer
+2026-12-02T02:15:07.4163231Z cfa3776983f1: Pulling fs layer
+2026-12-02T02:15:07.4163578Z 40748add9f4f: Pulling fs layer
+2026-12-02T02:15:07.4164107Z 3b9319a24e33: Pulling fs layer
+2026-12-02T02:15:07.4164457Z 111f378001d9: Pulling fs layer
+2026-12-02T02:15:07.4164738Z 46e4f78fd254: Pulling fs layer
+2026-12-02T02:15:07.4165010Z 91d82016f303: Pulling fs layer
+2026-12-02T02:15:07.4165585Z c362828e9ca3: Pulling fs layer
+2026-12-02T02:15:07.4165825Z e91b6b814ba6: Pulling fs layer
+2026-12-02T02:15:07.5774831Z 1be8baae3c53: Download complete
+2026-12-02T02:15:07.5776068Z 34ff39ac908b: Download complete
+2026-12-02T02:15:07.6784751Z 46e4f78fd254: Download complete
+2026-12-02T02:15:07.6799293Z c362828e9ca3: Download complete
+2026-12-02T02:15:07.6822020Z cc2ed79b34db: Download complete
+2026-12-02T02:15:07.6823049Z 72bd85048465: Download complete
+2026-12-02T02:15:07.6843832Z cfa3776983f1: Download complete
+2026-12-02T02:15:07.7770566Z 9be9d0609035: Download complete
+2026-12-02T02:15:07.7771448Z 91d82016f303: Download complete
+2026-12-02T02:15:07.7772033Z 111f378001d9: Download complete
+2026-12-02T02:15:07.7774357Z e91b6b814ba6: Download complete
+2026-12-02T02:15:07.8770719Z 40748add9f4f: Download complete
+2026-12-02T02:15:07.8775411Z 7aa47411d7c7: Download complete
+2026-12-02T02:15:07.9770404Z 636bc81cf18f: Download complete
+2026-12-02T02:15:08.2769643Z 3b9319a24e33: Download complete
+2026-12-02T02:15:08.3785889Z 1be8baae3c53: Pull complete
+2026-12-02T02:15:08.3904455Z 40748add9f4f: Pull complete
+2026-12-02T02:15:08.4793261Z 46e4f78fd254: Pull complete
+2026-12-02T02:15:08.4873251Z e91b6b814ba6: Pull complete
+2026-12-02T02:15:08.5783505Z c362828e9ca3: Pull complete
+2026-12-02T02:15:08.5798719Z 72bd85048465: Pull complete
+2026-12-02T02:15:08.5838363Z 9be9d0609035: Pull complete
+2026-12-02T02:15:08.5852490Z 111f378001d9: Pull complete
+2026-12-02T02:15:09.8772296Z 34ff39ac908b: Pull complete
+2026-12-02T02:15:09.8780336Z cc2ed79b34db: Pull complete
+2026-12-02T02:15:09.8802661Z cfa3776983f1: Pull complete
+2026-12-02T02:15:09.8811197Z 91d82016f303: Pull complete
+2026-12-02T02:15:09.8820141Z 3b9319a24e33: Pull complete
+2026-12-02T02:15:09.8900701Z Digest: sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+2026-12-02T02:15:09.8901559Z Status: Downloaded newer image for postgres:16
+2026-12-02T02:15:09.8906030Z docker.io/library/postgres:16
+2026-12-02T02:15:09.8967643Z ##[command]/usr/bin/docker create --name 09a6e71dcb7045f98255384461551eaf_postgres16_4d1969 --label a0712e --network github_network_22e9367e8fe541e4af97093596ba98ff --network-alias postgres -p 5433:5432 --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=postgres" -e "POSTGRES_DB=academy_e2e_2103" -e GITHUB_ACTIONS=true -e CI=true postgres:16
+2026-12-02T02:15:11.1991197Z e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:11.2009542Z ##[command]/usr/bin/docker start e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:11.9272869Z e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:11.9291635Z ##[command]/usr/bin/docker ps --all --filter id=e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-02T02:15:11.9496668Z e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb Up Less than a second (health: starting)
+2026-12-02T02:15:11.9508643Z ##[command]/usr/bin/docker port e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:11.9617089Z 5432/tcp -> 0.0.0.0:5433
+2026-12-02T02:15:11.9617704Z 5432/tcp -> [::]:5433
+2026-12-02T02:15:11.9651559Z ##[endgroup]
+2026-12-02T02:15:11.9658611Z ##[group]Waiting for all services to be ready
+2026-12-02T02:15:11.9669545Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:11.9791214Z starting
+2026-12-02T02:15:11.9807937Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-02T02:15:13.9814896Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:13.9927859Z starting
+2026-12-02T02:15:13.9936746Z postgres service is starting, waiting 4 seconds before checking again.
+2026-12-02T02:15:18.1313331Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:18.1422151Z healthy
+2026-12-02T02:15:18.1432578Z postgres service is healthy.
+2026-12-02T02:15:18.1433121Z ##[endgroup]
+2026-12-02T02:15:18.1652168Z ##[group]Run actions/checkout@v4
+2026-12-02T02:15:18.1652550Z with:
+2026-12-02T02:15:18.1652783Z   repository: Michaelyi07/academy-e2e-2103
+2026-12-02T02:15:18.1655100Z   token: ***
+2026-12-02T02:15:18.1655328Z   ssh-strict: true
+2026-12-02T02:15:18.1655567Z   ssh-user: git
+2026-12-02T02:15:18.1655786Z   persist-credentials: true
+2026-12-02T02:15:18.1656010Z   clean: true
+2026-12-02T02:15:18.1656272Z   sparse-checkout-cone-mode: true
+2026-12-02T02:15:18.1656518Z   fetch-depth: 1
+2026-12-02T02:15:18.1656772Z   fetch-tags: false
+2026-12-02T02:15:18.1656994Z   show-progress: true
+2026-12-02T02:15:18.1657214Z   lfs: false
+2026-12-02T02:15:18.1657463Z   submodules: false
+2026-12-02T02:15:18.1657686Z   set-safe-directory: true
+2026-12-02T02:15:18.1657936Z   allow-unsafe-pr-checkout: false
+2026-12-02T02:15:18.1658332Z ##[endgroup]
+2026-12-02T02:15:20.5373166Z Syncing repository: Michaelyi07/academy-e2e-2103
+2026-12-02T02:15:20.5374632Z ##[group]Getting Git version info
+2026-12-02T02:15:20.5375180Z Working directory is '/home/runner/work/academy-e2e-2103/academy-e2e-2103'
+2026-12-02T02:15:20.5375755Z [command]/usr/bin/git version
+2026-12-02T02:15:20.5394562Z git version 2.56.1
+2026-12-02T02:15:20.5407386Z ##[endgroup]
+2026-12-02T02:15:20.5417312Z Temporarily overriding HOME='/home/runner/work/_temp/1f5d1ce7-c983-41d8-9f39-377d5b0d62eb' before making global git config changes
+2026-12-02T02:15:20.5418003Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T02:15:20.5422422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/academy-e2e-2103/academy-e2e-2103
+2026-12-02T02:15:20.5811733Z Deleting the contents of '/home/runner/work/academy-e2e-2103/academy-e2e-2103'
+2026-12-02T02:15:20.5825774Z ##[group]Initializing the repository
+2026-12-02T02:15:20.5845245Z [command]/usr/bin/git init /home/runner/work/academy-e2e-2103/academy-e2e-2103
+2026-12-02T02:15:20.6292740Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T02:15:20.6293265Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T02:15:20.6293879Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T02:15:20.6294265Z hint: call:
+2026-12-02T02:15:20.6294520Z hint:
+2026-12-02T02:15:20.6294813Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T02:15:20.6295104Z hint:
+2026-12-02T02:15:20.6295419Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T02:15:20.6295846Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T02:15:20.6296211Z hint:
+2026-12-02T02:15:20.6296428Z hint: 	git branch -m <name>
+2026-12-02T02:15:20.6296670Z hint:
+2026-12-02T02:15:20.6296958Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T02:15:20.6315368Z Initialized empty Git repository in /home/runner/work/academy-e2e-2103/academy-e2e-2103/.git/
+2026-12-02T02:15:20.6322589Z [command]/usr/bin/git remote add origin https://github.com/Michaelyi07/academy-e2e-2103
+2026-12-02T02:15:20.6379491Z ##[endgroup]
+2026-12-02T02:15:20.6380024Z ##[group]Disabling automatic garbage collection
+2026-12-02T02:15:20.6383031Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T02:15:20.6404298Z ##[endgroup]
+2026-12-02T02:15:20.6404852Z ##[group]Setting up auth
+2026-12-02T02:15:20.6409465Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T02:15:20.6431588Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T02:15:21.1136092Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T02:15:21.1159461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T02:15:21.1345304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T02:15:21.1368237Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T02:15:21.1552046Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T02:15:21.1577017Z ##[endgroup]
+2026-12-02T02:15:21.1577481Z ##[group]Fetching the repository
+2026-12-02T02:15:21.1582847Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7c623f338618d69ebd4e253d98b19d71b07b98cd:refs/remotes/origin/main
+2026-12-02T02:15:21.6652280Z From https://github.com/Michaelyi07/academy-e2e-2103
+2026-12-02T02:15:21.6652802Z  * [new ref]         7c623f338618d69ebd4e253d98b19d71b07b98cd -> origin/main
+2026-12-02T02:15:21.6657178Z ##[endgroup]
+2026-12-02T02:15:21.6657942Z ##[group]Determining the checkout info
+2026-12-02T02:15:21.6658583Z ##[endgroup]
+2026-12-02T02:15:21.6663463Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T02:15:21.6739140Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T02:15:21.6744526Z ##[group]Checking out the ref
+2026-12-02T02:15:21.6748061Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-02T02:15:21.6822686Z Switched to a new branch 'main'
+2026-12-02T02:15:21.6830154Z branch 'main' set up to track 'origin/main'.
+2026-12-02T02:15:21.6835050Z ##[endgroup]
+2026-12-02T02:15:21.6871270Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T02:15:21.6888104Z 7c623f338618d69ebd4e253d98b19d71b07b98cd
+2026-12-02T02:15:21.7080530Z ##[group]Run actions/setup-python@v5
+2026-12-02T02:15:21.7080808Z with:
+2026-12-02T02:15:21.7081048Z   python-version: 3.12
+2026-12-02T02:15:21.7081276Z   check-latest: false
+2026-12-02T02:15:21.7083146Z   token: ***
+2026-12-02T02:15:21.7083364Z   update-environment: true
+2026-12-02T02:15:21.7083611Z   allow-prereleases: false
+2026-12-02T02:15:21.7084085Z   freethreaded: false
+2026-12-02T02:15:21.7084311Z ##[endgroup]
+2026-12-02T02:15:21.8100995Z ##[group]Installed versions
+2026-12-02T02:15:22.2691726Z (node:2743) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T02:15:22.2692588Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T02:15:22.2693086Z Successfully set up CPython (3.12.16)
+2026-12-02T02:15:22.2694069Z ##[endgroup]
+2026-12-02T02:15:22.2791228Z ##[group]Run python -m pip install --upgrade pip
+2026-12-02T02:15:22.2791690Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-02T02:15:22.2792233Z [36;1mpip install "fastapi>=0.110" "uvicorn>=0.27" "sqlalchemy>=2.0" "alembic>=1.13" "psycopg[binary]>=3.1" "httpx>=0.26" "pytest>=8"[0m
+2026-12-02T02:15:22.4187231Z shell: /usr/bin/bash -e {0}
+2026-12-02T02:15:22.4187531Z env:
+2026-12-02T02:15:22.4188182Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:22.4188587Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T02:15:22.4188970Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:22.4189318Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:22.4189673Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:22.4190049Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T02:15:22.4190342Z ##[endgroup]
+2026-12-02T02:15:26.9996938Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (26.3)
+2026-12-02T02:15:28.5500007Z Collecting fastapi>=0.110
+2026-12-02T02:15:28.5830133Z   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+2026-12-02T02:15:28.6077793Z Collecting uvicorn>=0.27
+2026-12-02T02:15:28.6158497Z   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-02T02:15:28.8231402Z Collecting sqlalchemy>=2.0
+2026-12-02T02:15:28.8331462Z   Downloading sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+2026-12-02T02:15:28.8607146Z Collecting alembic>=1.13
+2026-12-02T02:15:28.8699313Z   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+2026-12-02T02:15:28.8865088Z Collecting psycopg>=3.1 (from psycopg[binary]>=3.1)
+2026-12-02T02:15:28.8955724Z   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+2026-12-02T02:15:28.9117982Z Collecting httpx>=0.26
+2026-12-02T02:15:28.9218444Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-02T02:15:28.9428569Z Collecting pytest>=8
+2026-12-02T02:15:28.9508002Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-02T02:15:28.9717280Z Collecting starlette>=1.6.0 (from fastapi>=0.110)
+2026-12-02T02:15:28.9809612Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-02T02:15:28.9962758Z Collecting anyio>=4.1.0 (from fastapi>=0.110)
+2026-12-02T02:15:29.0048780Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-02T02:15:29.0666026Z Collecting pydantic>=2.9.0 (from fastapi>=0.110)
+2026-12-02T02:15:29.0768408Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-02T02:15:29.1028128Z Collecting typing-extensions>=4.8.0 (from fastapi>=0.110)
+2026-12-02T02:15:29.1116102Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-02T02:15:29.1238680Z Collecting typing-inspection>=0.4.2 (from fastapi>=0.110)
+2026-12-02T02:15:29.1325435Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-02T02:15:29.1443121Z Collecting annotated-doc>=0.0.2 (from fastapi>=0.110)
+2026-12-02T02:15:29.1523037Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-02T02:15:29.1680376Z Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110)
+2026-12-02T02:15:29.1763071Z   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+2026-12-02T02:15:29.1920665Z Collecting click>=7.0 (from uvicorn>=0.27)
+2026-12-02T02:15:29.2006129Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-02T02:15:29.2129657Z Collecting h11>=0.8 (from uvicorn>=0.27)
+2026-12-02T02:15:29.2213861Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-02T02:15:29.2370878Z Collecting Mako (from alembic>=1.13)
+2026-12-02T02:15:29.2451295Z   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+2026-12-02T02:15:29.2631134Z Collecting certifi (from httpx>=0.26)
+2026-12-02T02:15:29.2754361Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-02T02:15:29.2894737Z Collecting httpcore==1.* (from httpx>=0.26)
+2026-12-02T02:15:29.2979237Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-02T02:15:29.3127469Z Collecting idna (from httpx>=0.26)
+2026-12-02T02:15:29.3205743Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-02T02:15:29.3353641Z Collecting iniconfig>=2 (from pytest>=8)
+2026-12-02T02:15:29.3486846Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-02T02:15:29.3629982Z Collecting packaging>=24 (from pytest>=8)
+2026-12-02T02:15:29.3756728Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-02T02:15:29.3892329Z Collecting pluggy<2,>=1.6 (from pytest>=8)
+2026-12-02T02:15:29.3967894Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-02T02:15:29.4129033Z Collecting pygments>=2.15 (from pytest>=8)
+2026-12-02T02:15:29.4206626Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-02T02:15:29.5374663Z Collecting psycopg-binary==3.3.9 (from psycopg[binary]>=3.1)
+2026-12-02T02:15:29.5477938Z   Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+2026-12-02T02:15:29.5607192Z Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi>=0.110)
+2026-12-02T02:15:29.5687419Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-02T02:15:29.9736993Z Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi>=0.110)
+2026-12-02T02:15:29.9826816Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-02T02:15:30.0232820Z Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13)
+2026-12-02T02:15:30.0322406Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-02T02:15:30.0449411Z Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+2026-12-02T02:15:30.0578948Z Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+2026-12-02T02:15:30.0675071Z Downloading sqlalchemy-2.1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+2026-12-02T02:15:30.1005668Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 154.6 MB/s  0:00:00
+2026-12-02T02:15:30.1104532Z Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+2026-12-02T02:15:30.1214540Z Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+2026-12-02T02:15:30.1319120Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-02T02:15:30.1424121Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-02T02:15:30.1524748Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-02T02:15:30.1683194Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-02T02:15:30.1820642Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-02T02:15:30.1924137Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-02T02:15:30.2024419Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-02T02:15:30.2118379Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-02T02:15:30.2212494Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-02T02:15:30.2318761Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-02T02:15:30.2423599Z Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+2026-12-02T02:15:30.2524099Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-02T02:15:30.2617214Z Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+2026-12-02T02:15:30.2804702Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 211.4 MB/s  0:00:00
+2026-12-02T02:15:30.2906332Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-02T02:15:30.3010749Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-02T02:15:30.3107405Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 248.7 MB/s  0:00:00
+2026-12-02T02:15:30.3188039Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-02T02:15:30.3288470Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-02T02:15:30.3370655Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 152.2 MB/s  0:00:00
+2026-12-02T02:15:30.3448227Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+2026-12-02T02:15:30.3546005Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-02T02:15:30.3640739Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-02T02:15:30.3743420Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-02T02:15:30.3833886Z Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+2026-12-02T02:15:30.3935927Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-02T02:15:30.4919925Z Installing collected packages: typing-extensions, pygments, psycopg-binary, pluggy, packaging, MarkupSafe, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pytest, pydantic-core, psycopg, opentelemetry-api, Mako, httpcore, anyio, starlette, pydantic, httpx, alembic, fastapi
+2026-12-02T02:15:33.0357458Z 
+2026-12-02T02:15:33.0377324Z Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.165.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 opentelemetry-api-1.45.3 packaging-26.4 pluggy-1.7.0 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 sqlalchemy-2.1.9 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+2026-12-02T02:15:33.1296795Z ##[group]Run python -m pytest -q tests/integration/
+2026-12-02T02:15:33.1297195Z [36;1mpython -m pytest -q tests/integration/[0m
+2026-12-02T02:15:33.1327392Z shell: /usr/bin/bash -e {0}
+2026-12-02T02:15:33.1327658Z env:
+2026-12-02T02:15:33.1327925Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:33.1328311Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-02T02:15:33.1328689Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:33.1329027Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:33.1329351Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-02T02:15:33.1329710Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-02T02:15:33.1330466Z   DATABASE_URL: ***127.0.0.1:5433/academy_e2e_2103
+2026-12-02T02:15:33.1330748Z ##[endgroup]
+2026-12-02T02:15:35.8401053Z .....                                                                    [100%]
+2026-12-02T02:15:35.8401857Z 5 passed in 1.68s
+2026-12-02T02:15:35.9359712Z Post job cleanup.
+2026-12-02T02:15:36.0250222Z (node:2877) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T02:15:36.0250818Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T02:15:36.0380962Z Post job cleanup.
+2026-12-02T02:15:36.1057320Z [command]/usr/bin/git version
+2026-12-02T02:15:36.1093029Z git version 2.56.1
+2026-12-02T02:15:36.1126392Z Temporarily overriding HOME='/home/runner/work/_temp/b86629e2-a61c-4b30-a90d-5cacb2de3758' before making global git config changes
+2026-12-02T02:15:36.1127200Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T02:15:36.1130751Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/academy-e2e-2103/academy-e2e-2103
+2026-12-02T02:15:36.1162599Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T02:15:36.1188012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T02:15:36.1383082Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T02:15:36.1405889Z http.https://github.com/.extraheader
+2026-12-02T02:15:36.1407119Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T02:15:36.1436220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T02:15:36.1641925Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T02:15:36.1658817Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T02:15:36.1940404Z Print service container logs: 09a6e71dcb7045f98255384461551eaf_postgres16_4d1969
+2026-12-02T02:15:36.1944162Z ##[command]/usr/bin/docker logs --details e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:36.2049309Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-02T02:15:36.2051094Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-02T02:15:36.2051467Z  This user must also own the server process.
+2026-12-02T02:15:36.2052026Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-02T02:15:36.2052778Z  2026-12-02 02:15:12.571 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-02T02:15:36.2053331Z  2026-12-02 02:15:12.572 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-02T02:15:36.2054092Z  2026-12-02 02:15:12.572 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-02T02:15:36.2054527Z  2026-12-02 02:15:12.572 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02T02:15:36.2055003Z  2026-12-02 02:15:12.574 UTC [64] LOG:  database system was shut down at 2026-12-02 02:15:12 UTC
+2026-12-02T02:15:36.2055460Z  2026-12-02 02:15:12.576 UTC [1] LOG:  database system is ready to accept connections
+2026-12-02T02:15:36.2055765Z  
+2026-12-02T02:15:36.2056057Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-02T02:15:36.2056445Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-02T02:15:36.2056858Z  The default text search configuration will be set to "english".
+2026-12-02T02:15:36.2057159Z  
+2026-12-02T02:15:36.2057387Z  Data page checksums are disabled.
+2026-12-02T02:15:36.2057645Z  
+2026-12-02T02:15:36.2057938Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-02T02:15:36.2058280Z  creating subdirectories ... ok
+2026-12-02T02:15:36.2058583Z  selecting dynamic shared memory implementation ... posix
+2026-12-02T02:15:36.2058889Z  selecting default max_connections ... 100
+2026-12-02T02:15:36.2059224Z  selecting default shared_buffers ... 128MB
+2026-12-02T02:15:36.2059513Z  selecting default time zone ... Etc/UTC
+2026-12-02T02:15:36.2059782Z  creating configuration files ... ok
+2026-12-02T02:15:36.2060140Z  running bootstrap script ... ok
+2026-12-02T02:15:36.2060432Z  performing post-bootstrap initialization ... ok
+2026-12-02T02:15:36.2060726Z  syncing data to disk ... ok
+2026-12-02T02:15:36.2061004Z  
+2026-12-02T02:15:36.2061194Z  
+2026-12-02T02:15:36.2061447Z  Success. You can now start the database server using:
+2026-12-02T02:15:36.2061727Z  
+2026-12-02T02:15:36.2061974Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-02T02:15:36.2062268Z  
+2026-12-02T02:15:36.2062807Z  waiting for server to start....2026-12-02 02:15:12.306 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-02T02:15:36.2063490Z  2026-12-02 02:15:12.306 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02T02:15:36.2064073Z  2026-12-02 02:15:12.307 UTC [51] LOG:  database system was shut down at 2026-12-02 02:15:12 UTC
+2026-12-02T02:15:36.2064518Z  2026-12-02 02:15:12.310 UTC [48] LOG:  database system is ready to accept connections
+2026-12-02T02:15:36.2064855Z   done
+2026-12-02T02:15:36.2065099Z  server started
+2026-12-02T02:15:36.2065396Z  CREATE DATABASE
+2026-12-02T02:15:36.2065611Z  
+2026-12-02T02:15:36.2065810Z  
+2026-12-02T02:15:36.2066119Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-02T02:15:36.2066442Z  
+2026-12-02T02:15:36.2066798Z  waiting for server to shut down...2026-12-02 02:15:12.458 UTC [48] LOG:  received fast shutdown request
+2026-12-02T02:15:36.2067427Z  .2026-12-02 02:15:12.459 UTC [48] LOG:  aborting any active transactions
+2026-12-02T02:15:36.2067916Z  2026-12-02 02:15:12.460 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-02T02:15:36.2068343Z  2026-12-02 02:15:12.460 UTC [49] LOG:  shutting down
+2026-12-02T02:15:36.2068661Z  2026-12-02 02:15:12.461 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-02T02:15:36.2069572Z  2026-12-02 02:15:12.472 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.001 s, total=0.012 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943068, redo lsn=0/1943068
+2026-12-02T02:15:36.2070357Z  2026-12-02 02:15:12.475 UTC [48] LOG:  database system is shut down
+2026-12-02T02:15:36.2070675Z   done
+2026-12-02T02:15:36.2070904Z  server stopped
+2026-12-02T02:15:36.2071107Z  
+2026-12-02T02:15:36.2071347Z  PostgreSQL init process complete; ready for start up.
+2026-12-02T02:15:36.2071622Z  
+2026-12-02T02:15:36.2083588Z Stop and remove container: 09a6e71dcb7045f98255384461551eaf_postgres16_4d1969
+2026-12-02T02:15:36.2087342Z ##[command]/usr/bin/docker rm --force e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:36.3703461Z e6261de1bf04df399c912c7b7c64fb7af48ff6af210e58b4e3783c5a09f50ebb
+2026-12-02T02:15:36.3724279Z Remove container network: github_network_22e9367e8fe541e4af97093596ba98ff
+2026-12-02T02:15:36.3727484Z ##[command]/usr/bin/docker network rm github_network_22e9367e8fe541e4af97093596ba98ff
+2026-12-02T02:15:36.4461003Z github_network_22e9367e8fe541e4af97093596ba98ff
+2026-12-02T02:15:36.4522615Z Cleaning up orphan processes
+2026-12-02T02:15:36.4798274Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

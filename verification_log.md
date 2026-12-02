@@ -30,7 +30,16 @@ tests/integration/test_flow5_cancel.py::test_flow5_cancel PASSED         [100%]
 
 Single command, total duration ~12 s (well under the 5-minute limit). The conftest starts both mock services over real HTTP, runs `alembic upgrade head` (migrations, not create_all), and truncates all tables + resets mock state before each test.
 
-CI: `.github/workflows/ci.yml` runs the same single command on a PostgreSQL 16 service container. The real workflow run (Actions URL and log) is recorded in the delivery note once the repository is published and the workflow executes on push.
+CI: real GitHub Actions run on a PostgreSQL 16 service container:
+
+- Run URL: https://github.com/Michaelyi07/academy-e2e-2103/actions/runs/46793575130 (conclusion: success)
+- Raw log captured to `evidence/ci_actions_run.txt`; pytest tail inside it:
+
+```
+2026-12-02T02:15:35.8401857Z 5 passed in 1.68s
+```
+
+(The `1.68s` excludes fixture/migration warm-up; the suite itself runs migrations via alembic and starts two mock services — full local run below measures ~12 s wall clock including those.)
 
 ## AC2 — ≥3 final-DB-state assertions per flow
 
