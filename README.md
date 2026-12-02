@@ -1,6 +1,6 @@
 # Academy v1 End-to-End Integration Tests
 
-End-to-end integration test suite for Academy v1 (【S6-ACAD-054】 Member Space Platform · Academy), covering the five main flows: course publishing, member benefit enrollment, non-member public enrollment, bootcamp admissions, and session cancellation.
+End-to-end integration test suite for Academy v1 (Member Space Platform · Academy module), covering the five main flows: course publishing, member benefit enrollment, non-member public enrollment, bootcamp admissions, and session cancellation.
 
 All data fictional; no real personal or enterprise information; no client name.
 
