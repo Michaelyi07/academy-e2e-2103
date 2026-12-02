@@ -9,6 +9,10 @@ All commands below were actually executed; outputs are captured verbatim (no fab
 - PostgreSQL 16.9 @ 127.0.0.1:5433 (local test instance; test db `academy_e2e_2103`)
 - Full verbose log: `evidence/pytest_full_run.txt`
 
+## Self-contained run path (docker compose)
+
+`docker compose up --build --abort-on-container-exit --exit-code-from tests` starts a PostgreSQL 16 container, builds the test image (Dockerfile), waits for the DB healthcheck, runs migrations via alembic and the five flows inside the tests container. The CI workflow uses the same PostgreSQL 16 image directly as a service container.
+
 ## AC1 — All 5 workflow tests passed
 
 ```

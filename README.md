@@ -12,9 +12,19 @@ All data fictional; no real personal or enterprise information; no client name.
 
 ## Running (single command)
 
+Two single-command paths, both fully reproducible:
+
+**A. With a running PostgreSQL 16** (any instance reachable via DATABASE_URL):
+
 ```bash
 export DATABASE_URL=postgresql://postgres@127.0.0.1:5433/academy_e2e_2103
 python -m pytest -q tests/integration/
+```
+
+**B. Fully self-contained via docker compose** (starts its own PostgreSQL 16 container, then runs the suite inside a container wired to it):
+
+```bash
+docker compose up --build --abort-on-container-exit --exit-code-from tests
 ```
 
 That one command: starts the two mock services (HTTP), runs `alembic upgrade head` against the test database, truncates all tables and resets mock state before each test, executes the five flow tests, and finishes in well under 5 minutes (measured: ~12 s).
