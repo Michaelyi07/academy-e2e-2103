@@ -7,7 +7,7 @@ All commands below were actually executed; outputs are captured verbatim (no fab
 - OS: Windows Server, win32 (bash shell)
 - Python 3.13.14 (delivery venv `D:/tmp/delivery-venvs/2103`: fastapi 0.165.0, sqlalchemy 2.1.9, alembic, psycopg 3 binary, httpx, pytest 9.2.0)
 - PostgreSQL 16.9 @ 127.0.0.1:5433 (local test instance; test db `academy_e2e_2103`)
-- Full verbose log: `evidence/pytest_full_run.log`
+- Full verbose log: `evidence/pytest_full_run.txt`
 
 ## AC1 — All 5 workflow tests passed
 
@@ -30,7 +30,7 @@ tests/integration/test_flow5_cancel.py::test_flow5_cancel PASSED         [100%]
 
 Single command, total duration ~12 s (well under the 5-minute limit). The conftest starts both mock services over real HTTP, runs `alembic upgrade head` (migrations, not create_all), and truncates all tables + resets mock state before each test.
 
-CI: `.github/workflows/ci.yml` runs the same single command on a PostgreSQL 16 service container (see repository Actions runs for the real workflow run).
+CI: `.github/workflows/ci.yml` runs the same single command on a PostgreSQL 16 service container. The real workflow run (Actions URL and log) is recorded in the delivery note once the repository is published and the workflow executes on push.
 
 ## AC2 — ≥3 final-DB-state assertions per flow
 

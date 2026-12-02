@@ -45,11 +45,34 @@ def main() -> None:
     gate("AC1 five flows pass (pytest)", run.returncode == 0 and n_passed == 5,
          f"exit={run.returncode}, '{n_passed} passed'")
 
-    # AC2: 每流程模块 AST 统计 assert 数量（≥3）
+    # AC2: 每流程模块统计「最终库状态断言」数量（≥3）
+    # 口径：assert 的判定变量源自 conn.execute(...)（读库）赋值，即最终库状态断言；
+    # 用 AST 数据流近似：收集所有 conn.execute 赋值目标变量名，assert 引用其中即计数。
     for f in FLOWS:
-        tree = ast.parse((ROOT / "tests" / "integration" / f).read_text(encoding="utf-8"))
-        n_assert = sum(isinstance(n, ast.Assert) for n in ast.walk(tree))
-        gate(f"AC2 {f} >=3 DB-state assertions", n_assert >= 3, f"{n_assert} asserts")
+        path = ROOT / "tests" / "integration" / f
+        src_txt = path.read_text(encoding="utf-8")
+        tree = ast.parse(src_txt)
+        db_vars: set[str] = set()
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Assign)
+                and isinstance(node.value, ast.Call)
+                and "conn.execute" in (ast.get_source_segment(src_txt, node.value) or "")
+            ):
+                for t in node.targets:
+                    if isinstance(t, ast.Name):
+                        db_vars.add(t.id)
+                    elif isinstance(t, ast.Tuple):
+                        db_vars.update(e.id for e in t.elts if isinstance(e, ast.Name))
+        n_assert = 0
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Assert):
+                continue
+            names = {n.id for n in ast.walk(node.test) if isinstance(n, ast.Name)}
+            if names & db_vars:
+                n_assert += 1
+        gate(f"AC2 {f} >=3 final-DB-state assertions", n_assert >= 3,
+             f"{n_assert} DB-state asserts")
 
     # AC3: README 单命令 + mock 契约来源
     readme = (ROOT / "README.md").read_text(encoding="utf-8")

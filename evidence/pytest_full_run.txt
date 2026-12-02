@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\tmp\delivery-venvs\2103\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\2103_academy_e2e
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/integration/test_flow1_publish.py::test_flow1_publish PASSED       [ 20%]
+tests/integration/test_flow2_member_benefit.py::test_flow2_member_benefit PASSED [ 40%]
+tests/integration/test_flow3_nonmember_public.py::test_flow3_nonmember_public PASSED [ 60%]
+tests/integration/test_flow4_bootcamp.py::test_flow4_bootcamp PASSED     [ 80%]
+tests/integration/test_flow5_cancel.py::test_flow5_cancel PASSED         [100%]
+
+============================= 5 passed in 12.24s ==============================

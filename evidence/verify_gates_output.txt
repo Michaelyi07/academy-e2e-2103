@@ -1,16 +1,16 @@
 ============================================================
 [PASS] AC1 five flows pass (pytest)
        exit=0, '5 passed'
-[PASS] AC2 test_flow1_publish.py >=3 DB-state assertions
-       8 asserts
-[PASS] AC2 test_flow2_member_benefit.py >=3 DB-state assertions
-       12 asserts
-[PASS] AC2 test_flow3_nonmember_public.py >=3 DB-state assertions
-       7 asserts
-[PASS] AC2 test_flow4_bootcamp.py >=3 DB-state assertions
-       7 asserts
-[PASS] AC2 test_flow5_cancel.py >=3 DB-state assertions
-       6 asserts
+[PASS] AC2 test_flow1_publish.py >=3 final-DB-state assertions
+       3 DB-state asserts
+[PASS] AC2 test_flow2_member_benefit.py >=3 final-DB-state assertions
+       6 DB-state asserts
+[PASS] AC2 test_flow3_nonmember_public.py >=3 final-DB-state assertions
+       5 DB-state asserts
+[PASS] AC2 test_flow4_bootcamp.py >=3 final-DB-state assertions
+       4 DB-state asserts
+[PASS] AC2 test_flow5_cancel.py >=3 final-DB-state assertions
+       5 DB-state asserts
 [PASS] AC3 README single command + contract source
        command=True, contract_table=True
 ============================================================

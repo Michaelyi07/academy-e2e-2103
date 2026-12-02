@@ -126,13 +126,3 @@ def clean_db(migrated_db):
         urllib.request.urlopen(req, timeout=5).read()
     yield
 
-
-@pytest.fixture
-def db_session(migrated_db):
-    """每条测试独立 ORM 会话（autocommit 测试块用 engine.begin）。"""
-    engine = sa.create_engine(migrated_db)
-    conn = engine.connect()
-    yield conn
-    conn.rollback()
-    conn.close()
-    engine.dispose()
