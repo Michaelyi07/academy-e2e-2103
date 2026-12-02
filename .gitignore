@@ -6,3 +6,4 @@ evidence/precheck_result_*.json
 evidence/solution_text.txt
 evidence/submit_*.py
 *.log
+solution_text.txt
